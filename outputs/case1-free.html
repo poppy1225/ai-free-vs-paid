@@ -1,4 +1,187 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>例1 無料版の出力</title>
-<style>body{margin:0;display:grid;place-items:center;height:100vh;font-family:system-ui,sans-serif;color:#888;background:#fafafa}</style></head>
-<body><p>無料版の出力をここに入れます</p></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>需要と供給のグラフ</title>
+<meta name="claude:search" content="経済学の入門用に作った、需要曲線と供給曲線をスライダーで左右に動かせるインタラクティブなグラフ。均衡価格と均衡数量が自動で計算され、短い解説が表示される。市場メカニズムやシフトの学習用、スマホ対応。">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f7f4; --card:#ffffff; --ink:#1d2a2a; --sub:#5b6b6b; --line:#d8dedb;
+  --dem:#c2410c; --sup:#0f6b8f; --eq:#1d2a2a; --grid:#e6ebe8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121817; --card:#1b2422; --ink:#e8efec; --sub:#9fb0ab; --line:#33403d;
+    --dem:#fb923c; --sup:#5cc0e6; --eq:#e8efec; --grid:#28332f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121817; --card:#1b2422; --ink:#e8efec; --sub:#9fb0ab; --line:#33403d;
+  --dem:#fb923c; --sup:#5cc0e6; --eq:#e8efec; --grid:#28332f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+svg{width:100%;height:auto;display:block}
+.ax{stroke:var(--sub);stroke-width:1.2}
+.gr{stroke:var(--grid);stroke-width:1}
+.t{fill:var(--sub);font-size:11px}
+.dem{stroke:var(--dem);stroke-width:3;fill:none}
+.sup{stroke:var(--sup);stroke-width:3;fill:none}
+.ghost{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.45}
+.guide{stroke:var(--eq);stroke-width:1.2;stroke-dasharray:3 3}
+.pt{fill:var(--eq);stroke:var(--card);stroke-width:2}
+.lab{font-size:13px;font-weight:700}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.readout div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.readout small{display:block;color:var(--sub);font-size:.8rem}
+.readout b{font-size:1.5rem}
+.ctl{margin:14px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem}
+.ctl .d{color:var(--dem)} .ctl .s{color:var(--sup)}
+input[type=range]{width:100%;height:36px;margin:2px 0}
+#d{accent-color:var(--dem)} #s{accent-color:var(--sup)}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.msg{margin-top:14px;font-size:.95rem}
+.msg p{margin:.3em 0}
+details{margin-top:14px;font-size:.92rem;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>需要と供給のグラフ</h1>
+<p class="lead">スライダーで2本の線を動かして、価格と数量がどう変わるか確かめてみよう。</p>
+
+<div class="card">
+<svg id="g" viewBox="0 0 360 300" role="img" aria-label="需要曲線と供給曲線のグラフ">
+<defs><clipPath id="c"><rect x="40" y="10" width="310" height="260"/></clipPath></defs>
+<g id="grid"></g>
+<line class="ax" x1="40" y1="270" x2="350" y2="270"/>
+<line class="ax" x1="40" y1="10" x2="40" y2="270"/>
+<text class="t" x="195" y="296" text-anchor="middle">数量（個）</text>
+<text class="t" x="12" y="140" text-anchor="middle" transform="rotate(-90 12 140)">価格（円）</text>
+<g clip-path="url(#c)">
+<line id="gd" class="ghost" stroke="var(--dem)"/>
+<line id="gs" class="ghost" stroke="var(--sup)"/>
+<line id="ld" class="dem"/>
+<line id="ls" class="sup"/>
+<line id="hq" class="guide"/>
+<line id="hp" class="guide"/>
+</g>
+<text id="td" class="lab" fill="var(--dem)">需要</text>
+<text id="ts" class="lab" fill="var(--sup)">供給</text>
+<circle id="pt" class="pt" r="6"/>
+</svg>
+</div>
+
+<div class="readout" aria-live="polite">
+<div><small>均衡価格</small><b id="rp">–</b> 円</div>
+<div><small>均衡数量</small><b id="rq">–</b> 個</div>
+</div>
+
+<div class="card">
+<div class="ctl">
+<label for="d"><span class="d">需要曲線を動かす</span><span id="dv">0</span></label>
+<input id="d" type="range" min="-30" max="30" step="1" value="0">
+</div>
+<div class="ctl">
+<label for="s"><span class="s">供給曲線を動かす</span><span id="sv">0</span></label>
+<input id="s" type="range" min="-30" max="30" step="1" value="0">
+</div>
+<button id="r" type="button">もとに戻す</button>
+</div>
+
+<div class="card msg" aria-live="polite">
+<p id="m1"></p>
+<p id="m2"></p>
+</div>
+
+<details open>
+<summary>はじめに：このグラフの見方</summary>
+<p><b>需要曲線</b>は「その価格なら、買い手がどれだけ買いたいか」を表し、価格が高いほど買いたい量は減るので右下がりです。<b>供給曲線</b>は「その価格なら、売り手がどれだけ売りたいか」を表し、価格が高いほど売りたい量は増えるので右上がりです。</p>
+<p>2本の線が交わる点が<b>均衡</b>です。そこでは買いたい量と売りたい量がちょうど一致し、市場の価格と取引量が決まります。薄い点線は、動かす前の線です。</p>
+</details>
+</main>
+
+<script>
+(function(){
+var A=90,B=10,M=0.8,N=0.8; // 需要 P=A-M(Q-sD)、供給 P=B+N(Q-sS)
+var QM=120,PM=110;
+var X=function(q){return 40+q/QM*310},Y=function(p){return 270-p/PM*260};
+var $=function(i){return document.getElementById(i)};
+var ns='http://www.w3.org/2000/svg';
+
+// 目盛りと格子線
+var g=$('grid'),h='';
+for(var q=0;q<=QM;q+=20){h+='<line class="gr" x1="'+X(q)+'" y1="10" x2="'+X(q)+'" y2="270"/><text class="t" x="'+X(q)+'" y="284" text-anchor="middle">'+q+'</text>';}
+for(var p=0;p<=100;p+=20){h+='<line class="gr" x1="40" y1="'+Y(p)+'" x2="350" y2="'+Y(p)+'"/><text class="t" x="34" y="'+(Y(p)+4)+'" text-anchor="end">'+p+'</text>';}
+g.innerHTML=h;
+
+function setLine(id,p0,p1){ // p0,p1: [q,p]
+  var e=$(id);
+  e.setAttribute('x1',X(p0[0]));e.setAttribute('y1',Y(p0[1]));
+  e.setAttribute('x2',X(p1[0]));e.setAttribute('y2',Y(p1[1]));
+}
+function dLine(id,sD){setLine(id,[0,A-M*(0-sD)],[QM,A-M*(QM-sD)]);}
+function sLine(id,sS){setLine(id,[0,B+N*(0-sS)],[QM,B+N*(QM-sS)]);}
+function eq(sD,sS){
+  var q=(A-B+M*sD+N*sS)/(M+N);
+  return {q:q,p:B+N*(q-sS)};
+}
+var base=eq(0,0);
+function sign(v){return v>0?'+'+v:''+v;}
+
+function update(){
+  var sD=+$('d').value,sS=+$('s').value;
+  $('dv').textContent=sign(sD);$('sv').textContent=sign(sS);
+  dLine('ld',sD);sLine('ls',sS);dLine('gd',0);sLine('gs',0);
+  var e=eq(sD,sS);
+  $('rp').textContent=e.p.toFixed(1);
+  $('rq').textContent=e.q.toFixed(1);
+  var px=X(e.q),py=Y(e.p);
+  $('pt').setAttribute('cx',px);$('pt').setAttribute('cy',py);
+  $('hq').setAttribute('x1',px);$('hq').setAttribute('x2',px);$('hq').setAttribute('y1',py);$('hq').setAttribute('y2',270);
+  $('hp').setAttribute('x1',40);$('hp').setAttribute('x2',px);$('hp').setAttribute('y1',py);$('hp').setAttribute('y2',py);
+  // ラベル
+  var td=$('td'),ts=$('ts');
+  td.setAttribute('x',X(10)+6);td.setAttribute('y',Y(A-M*(10-sD))-6);
+  ts.setAttribute('x',X(90)-30);ts.setAttribute('y',Y(B+N*(90-sS))-8);
+
+  // 説明文
+  var dp=e.p-base.p,dq=e.q-base.q;
+  var m1='';
+  if(sD===0&&sS===0){
+    m1='いまは動かす前の状態です。スライダーを動かしてみましょう。';
+  }else{
+    var parts=[];
+    if(sD>0)parts.push('需要曲線が右へ動く（需要が増える。たとえば人気が出た）');
+    if(sD<0)parts.push('需要曲線が左へ動く（需要が減る。たとえば流行が去った）');
+    if(sS>0)parts.push('供給曲線が右へ動く（供給が増える。たとえば生産コストが下がった）');
+    if(sS<0)parts.push('供給曲線が左へ動く（供給が減る。たとえば原材料が値上がりした）');
+    m1=parts.join('、')+'と、';
+    var pw=Math.abs(dp)<0.05?'価格はほぼ変わらず':'価格は'+(dp>0?'上がり':'下がり');
+    var qw=Math.abs(dq)<0.05?'数量はほぼ変わりません。':'数量は'+(dq>0?'増えます。':'減ります。');
+    m1+=pw+'、'+qw;
+  }
+  $('m1').textContent=m1;
+  $('m2').textContent='均衡では、価格 '+e.p.toFixed(1)+' 円・数量 '+e.q.toFixed(1)+' 個（もとの均衡との差：価格 '+(dp>=0?'+':'')+dp.toFixed(1)+' 円、数量 '+(dq>=0?'+':'')+dq.toFixed(1)+' 個）。';
+}
+$('d').addEventListener('input',update);
+$('s').addEventListener('input',update);
+$('r').addEventListener('click',function(){$('d').value=0;$('s').value=0;update();});
+update();
+})();
+</script>
+</body>
+</html>
