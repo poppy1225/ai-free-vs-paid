@@ -34,7 +34,7 @@
   .prompt{background:#f2f1ec;border-left:4px solid #9aa0a6;border-radius:6px;padding:14px 16px;
     white-space:pre-wrap;font-size:.95rem;margin:0 0 20px}
   .label{font-size:.8rem;font-weight:700;color:var(--sub);letter-spacing:.05em;margin:0 0 6px}
-  .frame{width:100%;height:85vh;min-height:620px;max-height:1100px;border:1px solid var(--line);border-radius:8px;background:#fafafa}
+  .frame{width:100%;height:85vh;min-height:620px;display:block;border:1px solid var(--line);border-radius:8px;background:#fafafa}
   .open{display:inline-block;margin-top:6px;font-size:.85rem}
   dl.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;font-size:.9rem}
   dl.meta dt{color:var(--sub)}
@@ -42,6 +42,20 @@
   .todo{color:#b0b4b9}
   .verdict{margin-top:20px;padding:14px 16px;border-radius:8px;background:#f4f4f1}
   .placeholder{border:2px dashed var(--line);border-radius:14px;padding:28px;margin-top:20px;color:var(--sub);text-align:center}
+  .diff{width:100%;border-collapse:collapse;margin-top:20px;font-size:.92rem;background:var(--card)}
+  .diff th,.diff td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .diff thead th{background:#f2f1ec}
+  .diff thead th.f{color:var(--free)}
+  .diff thead th.p{color:var(--paid)}
+  .diff tbody th{font-weight:700;white-space:nowrap;background:#faf9f6}
+  .diff-wrap{overflow-x:auto}
+  .note{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+  @media (max-width:760px){
+    .wrap{padding:24px 8px 60px}
+    .case{padding:14px 8px}
+    .col{padding:12px 6px}
+    .frame{border-left:0;border-right:0;border-radius:0}
+  }
   footer{margin-top:64px;color:var(--sub);font-size:.85rem}
 </style>
 </head>
@@ -135,11 +149,11 @@
       <dl class="meta">
         <dt>モデル</dt><dd>Claude Sonnet 5.5（エフォート：中）</dd>
         <dt>実行日</dt><dd>2026年12月8日</dd>
-        <dt>上限</dt><dd class="todo">（達した／達しなかった）</dd>
-        <dt>石が正しく返る</dt><dd class="todo">（記入）</dd>
-        <dt>パスの処理</dt><dd class="todo">（記入）</dd>
-        <dt>終了と勝敗の判定</dt><dd class="todo">（記入）</dd>
-        <dt>その他</dt><dd class="todo">（記入）</dd>
+        <dt>上限</dt><dd>達しなかった</dd>
+        <dt>石が正しく返る</dt><dd>正しい（2人対戦で6局、すべての手を検証）</dd>
+        <dt>パスの処理</dt><dd>正しい（6局中4回のパスで確認）</dd>
+        <dt>終了と勝敗の判定</dt><dd>正しい（石の数と勝敗の表示が一致）</dd>
+        <dt>その他</dt><dd>CPU対戦と2人対戦あり。JavaScriptのエラーなし</dd>
       </dl>
     </div>
     <div class="col paid">
@@ -150,14 +164,27 @@
       <dl class="meta">
         <dt>モデル</dt><dd>Claude Opus 5.5（エフォート：中）</dd>
         <dt>実行日</dt><dd>2026年12月8日</dd>
-        <dt>上限</dt><dd class="todo">（達した／達しなかった）</dd>
-        <dt>石が正しく返る</dt><dd class="todo">（記入）</dd>
-        <dt>パスの処理</dt><dd class="todo">（記入）</dd>
-        <dt>終了と勝敗の判定</dt><dd class="todo">（記入）</dd>
-        <dt>その他</dt><dd class="todo">（記入）</dd>
+        <dt>上限</dt><dd>達しなかった</dd>
+        <dt>石が正しく返る</dt><dd>正しい（2人対戦で6局、すべての手を検証）</dd>
+        <dt>パスの処理</dt><dd>正しい（6局中4回のパスで確認）</dd>
+        <dt>終了と勝敗の判定</dt><dd>正しい（石の数と勝敗の表示が一致）</dd>
+        <dt>その他</dt><dd>CPU対戦（3段階）と2人対戦あり。「1手戻す」も正しく動作。JavaScriptのエラーなし</dd>
       </dl>
     </div>
   </div>
+  <div class="diff-wrap">
+  <table class="diff">
+    <thead><tr><th></th><th class="f">無料版</th><th class="p">有料版</th></tr></thead>
+    <tbody>
+      <tr><th>CPUの強さ</th><td>1種類（1手先だけ見る）</td><td>3段階。「つよい」は4手先まで読み、終盤は最後まで読み切る</td></tr>
+      <tr><th>先手・後手</th><td>先手（黒）固定</td><td>選べる</td></tr>
+      <tr><th>1手戻す</th><td>なし</td><td>あり</td></tr>
+      <tr><th>置ける場所の表示</th><td>常に表示</td><td>表示・非表示を切り替えられる</td></tr>
+      <tr><th>終了時</th><td>メッセージで表示</td><td>結果のポップアップ</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">動作の欄は、Claudeがブラウザで自動対局させ、毎手の盤面を別に用意したルールの判定と照合して確かめました。<br>表の機能はどちらも指示していないものです。AIが自分の判断で入れたものを、出力されたコードから読み取りました。</p>
   <div class="verdict"><strong>比べてみて：</strong><span class="todo">（あとで記入）</span></div>
 </section>
 
@@ -172,5 +199,25 @@
 </footer>
 
 </div>
+<script>
+// 出力の高さに合わせて枠を伸ばし、枠の中にスクロールバーが出ないようにする
+document.querySelectorAll('iframe.frame').forEach(function(f){
+  function fit(){
+    try{
+      var d=f.contentDocument; if(!d||!d.body) return;
+      var h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight);
+      var b=f.offsetHeight-f.clientHeight; if(Math.abs(f.clientHeight-h)>1) f.style.height=(h+b)+'px';
+    }catch(e){}
+  }
+  f.addEventListener('load',function(){
+    fit();
+    try{
+      new ResizeObserver(fit).observe(f.contentDocument.body);
+      f.contentWindow.addEventListener('resize',fit);
+    }catch(e){}
+    setTimeout(fit,800);
+  });
+});
+</script>
 </body>
 </html>
