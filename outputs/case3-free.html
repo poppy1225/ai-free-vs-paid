@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日本のインターネット利用率（年代別）2015–2025年</title>
+<meta name="claude:search" content="総務省「通信利用動向調査」をもとに、日本のインターネット利用率を年代別（6〜12歳から80歳以上）に2015年から2025年まで折れ線グラフで示したページ。年を選ぶと各年代の値が見られ、傾向3点の解説と出典URLを載せている。統計グラフ、年齢階層別のネット利用率の推移、高齢者のデジタル利用などの別名でも探せる。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f7f9fb;--card:#fff;--ink:#14202b;--ink2:#566370;--line:#dde3e9;--band:rgba(110,125,145,.16);--accent:#1d4e89;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151b;--card:#161e26;--ink:#e8edf2;--ink2:#9aa7b4;--line:#27323d;--band:rgba(160,175,195,.14);--accent:#7fb2e5}}
+:root[data-theme="dark"]{--bg:#0f151b;--card:#161e26;--ink:#e8edf2;--ink2:#9aa7b4;--line:#27323d;--band:rgba(160,175,195,.14);--accent:#7fb2e5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;line-height:1.45;margin:8px 0 6px;font-weight:700}
+h2{font-size:17px;margin:34px 0 10px;font-weight:700}
+.lede{color:var(--ink2);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 12px}
+#chart{width:100%;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+svg text{font-family:inherit;fill:var(--ink2);font-size:11px}
+.slider{display:flex;align-items:center;gap:12px;margin:6px 4px 12px}
+.slider output{font-weight:700;min-width:4.2em;color:var(--ink)}
+.slider input{flex:1;accent-color:var(--accent);height:32px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.legend button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:1.3;text-align:left;cursor:pointer;min-height:40px}
+.legend button[aria-pressed="false"]{opacity:.4}
+.legend .sw{width:14px;height:4px;border-radius:2px;flex:none}
+.legend .v{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.cap{font-size:12px;color:var(--ink2);margin:10px 4px 0}
+ol.trend{padding:0;margin:0;list-style:none;counter-reset:t}
+ol.trend li{counter-increment:t;padding:14px 0 14px 34px;border-top:1px solid var(--line);position:relative}
+ol.trend li::before{content:counter(t);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center;line-height:1}
+ol.trend b{display:block;font-size:16px;margin-bottom:2px}
+ol.trend p{margin:0}
+ul.notes,ul.src{padding-left:1.2em;margin:0}
+ul.notes li,ul.src li{margin:6px 0;font-size:14px}
+ul.src a{color:var(--accent);word-break:break-all}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;font-size:12.5px;min-width:620px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+thead th{font-weight:700}
+tr:last-child td{border-bottom:0}
+td.y19,th.y19{background:var(--band)}
+</style>
+</head>
+<body>
+<main>
+<h1>日本のインターネット利用率（年代別）<br>2015〜2025年</h1>
+<p class="lede">総務省「通信利用動向調査」の個人調査。6歳以上で、過去1年間にインターネットを利用したことのある人の割合です。グラフ上をなぞるか、スライダーで年を選ぶと各年代の値が見られます。</p>
+
+<div class="card">
+  <div id="chart"></div>
+  <div class="slider"><output id="yr" for="rng">2025年</output><input id="rng" type="range" min="0" max="10" step="1" value="10" aria-label="年を選ぶ"></div>
+  <div class="legend" id="legend"></div>
+  <p class="cap">凡例をタップすると、その年代の線を表示／非表示にできます。網掛けは2019年（調査票の設計が例年と異なる年）です。</p>
+</div>
+
+<h2>傾向3点</h2>
+<ol class="trend">
+  <li><b>13〜59歳は、2015年の時点でほぼ頭打ち</b>
+    <p>2015年も13〜49歳は96〜99%で、50代だけが91.4%でした。2025年は13〜59歳のすべてが96.4〜98.6%で、50代が5.0ポイント上がって差が縮まっています。</p></li>
+  <li><b>60代以上が最も大きく伸びた</b>
+    <p>2015年から2025年にかけて、60代は76.6%→91.2%（+14.6ポイント）、70代は53.5%→71.9%（+18.4）、80歳以上は20.2%→37.1%（+16.9）。60代は2023〜2025年に9割台です。ただ、80歳以上は4割弱、70代でも7割台で、年齢が上がるほど低い構図は残っています。</p></li>
+  <li><b>6〜12歳は振れが大きく、近年は下がっている</b>
+    <p>74.8%（2015年）から2023年の89.1%まで上がったあと、2024年は83.7%、2025年は80.1%と2年連続で低下しました。2025年は60代（91.2%）も下回っています。2016年の82.6%から2017年に73.6%へ下がるなど年ごとの上下が大きい層で、要因までは資料から読み取れません。</p></li>
+</ol>
+
+<h2>データを読むときの注意</h2>
+<ul class="notes">
+  <li>2019年は調査票の設計が例年と異なり、総務省も経年比較に注意が必要としています。60代以上の値が突出しているのはこの年です（60代90.5%、70代74.2%、80歳以上57.5%）。</li>
+  <li>2016〜2018年の調査は、簡易版と詳細版の調査票を併用していました。</li>
+  <li>2015〜2017年の値は、総務省の平成30年調査の結果を転載した外部ページ（長寿科学振興財団）から取っています。2018年の値は総務省の白書データと一致しましたが、2015〜2017年は総務省の原資料での直接確認ができていません。</li>
+</ul>
+
+<details>
+  <summary>数値の一覧表を見る</summary>
+  <div class="tbl"><table id="tbl"></table></div>
+</details>
+
+<h2>出典</h2>
+<ul class="src">
+  <li>2021〜2025年：総務省「令和7年通信利用動向調査の結果（概要）」別紙2<br><a href="https://www.soumu.go.jp/main_content/001074768.pdf">https://www.soumu.go.jp/main_content/001074768.pdf</a></li>
+  <li>2024・2025年：令和8年版情報通信白書 図表Ⅱ-1-11-3（CSV）<br><a href="https://www.soumu.go.jp/johotsusintokei//whitepaper/ja/r08/csv/f00283.csv">https://www.soumu.go.jp/johotsusintokei//whitepaper/ja/r08/csv/f00283.csv</a></li>
+  <li>2018〜2020年：令和3年版情報通信白書 図表4-2-1-5（CSV）<br><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r03/csv/n4201051.csv">https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r03/csv/n4201051.csv</a></li>
+  <li>2015〜2017年：長寿科学振興財団「高齢者のICT利活用の状況」（総務省 平成30年調査の結果を引用）<br><a href="https://www.tyojyu.or.jp/net/kenkou-tyoju/koreisha-ICT/koreisha-ICT.html">https://www.tyojyu.or.jp/net/kenkou-tyoju/koreisha-ICT/koreisha-ICT.html</a></li>
+  <li>調査票の併用に関する注記：総務省「令和元年通信利用動向調査の結果（概要）」<br><a href="https://www.soumu.go.jp/main_content/000689455.pdf">https://www.soumu.go.jp/main_content/000689455.pdf</a></li>
+  <li>調査結果の一覧（総務省）<br><a href="https://www.soumu.go.jp/johotsusintokei/statistics/statistics05.html">https://www.soumu.go.jp/johotsusintokei/statistics/statistics05.html</a></li>
+</ul>
+</main>
+
+<script>
+const years=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const S=[
+ {n:'全体',c:'#8a96a3',d:[83.0,83.5,80.9,79.8,89.8,83.4,82.9,84.9,86.2,85.6,85.7],dash:1},
+ {n:'6〜12歳',c:'#14a38b',d:[74.8,82.6,73.6,67.1,80.2,80.7,84.7,86.2,89.1,83.7,80.1]},
+ {n:'13〜19歳',c:'#7fb2e5',d:[98.2,98.4,96.9,96.6,98.4,96.6,98.7,98.1,98.7,96.9,96.8]},
+ {n:'20〜29歳',c:'#4f8fd0',d:[99.0,99.2,98.7,98.7,99.1,98.5,98.4,98.6,98.4,97.8,97.2]},
+ {n:'30〜39歳',c:'#2f6fb5',d:[97.8,97.5,97.8,97.9,99.0,98.2,97.9,97.9,98.9,98.8,98.6]},
+ {n:'40〜49歳',c:'#6d7fc9',d:[96.5,96.7,96.8,96.7,98.3,97.2,97.7,97.9,98.1,98.1,97.6]},
+ {n:'50〜59歳',c:'#9a6fc4',d:[91.4,93.0,92.4,93.0,97.7,94.7,95.2,95.4,97.2,96.9,96.4]},
+ {n:'60〜69歳',c:'#e0a800',d:[76.6,75.7,73.6,76.6,90.5,82.7,84.4,86.8,90.2,90.4,91.2]},
+ {n:'70〜79歳',c:'#f07a2a',d:[53.5,53.6,46.7,51.0,74.2,59.6,59.4,65.5,67.0,69.8,71.9]},
+ {n:'80歳以上',c:'#d6343c',d:[20.2,23.4,20.1,21.5,57.5,25.6,27.6,33.2,36.4,33.1,37.1]}
+];
+const on=S.map(()=>true);let sel=10;
+const box=document.getElementById('chart'),rng=document.getElementById('rng'),out=document.getElementById('yr'),lg=document.getElementById('legend');
+const M={l:32,r:10,t:10,b:26};
+function geo(){const W=box.clientWidth,H=Math.round(Math.min(440,Math.max(300,W*0.8)));return{W,H,iw:W-M.l-M.r,ih:H-M.t-M.b}}
+function draw(){
+ const{W,H,iw,ih}=geo(),n=years.length,x=i=>M.l+iw*i/(n-1),y=v=>M.t+ih*(1-v/100);
+ let s=`<svg width="${W}" height="${H}" role="img" aria-label="年代別インターネット利用率の折れ線グラフ（2015〜2025年）">`;
+ s+=`<rect x="${x(4)-iw/20}" y="${M.t}" width="${iw/10}" height="${ih}" fill="var(--band)"/>`;
+ for(let v=0;v<=100;v+=20){s+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${M.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ const step=W<480?2:1;
+ years.forEach((yr,i)=>{if(i%step===0)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${yr}</text>`});
+ s+=`<line x1="${x(sel)}" x2="${x(sel)}" y1="${M.t}" y2="${M.t+ih}" stroke="var(--ink2)" stroke-dasharray="3 3"/>`;
+ S.forEach((o,k)=>{if(!on[k])return;
+  const p=o.d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  s+=`<path d="${p}" fill="none" stroke="${o.c}" stroke-width="${o.dash?2:2.6}" stroke-linejoin="round" stroke-linecap="round"${o.dash?' stroke-dasharray="5 4"':''}/>`;
+  s+=`<circle cx="${x(sel)}" cy="${y(o.d[sel])}" r="4.2" fill="${o.c}" stroke="var(--card)" stroke-width="1.5"/>`});
+ box.innerHTML=s+'</svg>';
+}
+function legend(){
+ lg.innerHTML=S.map((o,k)=>`<button type="button" data-k="${k}" aria-pressed="${on[k]}"><span class="sw" style="background:${o.c}"></span><span>${o.n}</span><span class="v">${o.d[sel].toFixed(1)}%</span></button>`).join('');
+}
+function setYear(i){sel=Math.max(0,Math.min(years.length-1,i));rng.value=sel;out.textContent=years[sel]+'年';draw();legend()}
+lg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;on[k]=!on[k];draw();legend()});
+rng.addEventListener('input',()=>setYear(+rng.value));
+function scrub(e){const r=box.getBoundingClientRect(),{iw}=geo();setYear(Math.round((e.clientX-r.left-M.l)/iw*(years.length-1)))}
+box.addEventListener('pointerdown',scrub);
+box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)scrub(e)});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,80)});
+document.getElementById('tbl').innerHTML='<thead><tr><th>年代</th>'+years.map(y=>`<th${y===2019?' class="y19"':''}>${y}</th>`).join('')+'</tr></thead><tbody>'+S.map(o=>`<tr><td>${o.n}</td>`+o.d.map((v,i)=>`<td${years[i]===2019?' class="y19"':''}>${v.toFixed(1)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+setYear(10);
+</script>
+</body>
+</html>

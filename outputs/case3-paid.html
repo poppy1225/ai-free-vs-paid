@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年代別インターネット利用率</title>
+<meta name="claude:search" content="総務省「通信利用動向調査」をもとに、2015年から2025年までの日本のインターネット利用率を年代別に折れ線グラフで示したページ。年代を選んで強調でき、年ごとの数値を表でも確認できる。紺地に水色・桃色・黄色の線で描いた統計グラフで、傾向の解説と出典URLの一覧付き。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: statistics report for general readers
+   IDEA an atlas plate: one shared time axis, strata of age groups
+   PICTURE large line chart, 2015-2025, the three oldest groups in colour climbing toward the saturated band
+   COLOUR deep sea ground, sky / signal pink / yellow for 60s, 70s, 80+, white ink
+   TYPE Hanken Grotesk light for big figures + Noto Sans JP
+   LAYOUT finding title, four key figures, chart full width; phone: title, chart, figures, then trends */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--ink:#f3f7fb;--mute:#a9bfd6;--rule:rgba(255,255,255,.14);--c60:#3fb2ff;--c70:#ff5c8a;--c80:#f2c230;--quiet:rgba(220,234,248,.34)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.65 "Noto Sans JP","Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-weight:700;letter-spacing:-.01em;line-height:1.25;text-wrap:balance;margin:0}
+h2{font-size:clamp(20px,2.4vw,26px)}
+.num{font-family:"Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--c60)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head h1{font-size:clamp(26px,3.6vw,42px);max-width:22em}
+.head p{color:var(--mute);margin:10px 0 0;max-width:46em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--rule);border-block:1px solid var(--rule);margin-top:24px}
+.kpi{background:var(--bg);padding:14px 14px 14px 0}
+.kpi+.kpi{padding-left:14px}
+.kpi b{display:block;font:300 clamp(30px,4vw,44px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.kpi span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.kpi i{font-style:normal;font-weight:700}
+.kpi span.sw{display:inline-block;margin-top:0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(odd){padding-left:0}.kpi:nth-child(even){padding-left:14px}}
+</style>
+<header class="band head">
+<div class="wrap">
+<h1>13〜59歳は10年以上9割超で頭打ち。伸びたのは60代以上だが、80歳以上は今も4割に届かない</h1>
+<p>総務省「通信利用動向調査」の個人のインターネット利用率（過去1年間に利用した人の割合）を、2015年から2025年まで年代別に並べました。</p>
+<div class="kpis" id="kpis"></div>
+</div>
+</header>
+
+<style>
+.chart{padding-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{font:500 14px/1 "Noto Sans JP",sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55)}
+.chip:hover{border-color:rgba(255,255,255,.45)}
+.chip:focus-visible{outline:2px solid var(--c60);outline-offset:2px}
+.chip .sw{margin:0}
+.fig{position:relative;min-height:440px;background:var(--bg2);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{font-family:"Hanken Grotesk","Noto Sans JP",sans-serif;font-size:13px;fill:var(--mute)}
+svg .lab{font-weight:700;font-size:14px;paint-order:stroke;stroke:var(--bg2);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:#06182b;border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5;min-width:9.5em;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none;z-index:2}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.tip .num{white-space:nowrap}
+.cap{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:600px){.fig{min-height:360px}}
+</style>
+<section class="band chart">
+<div class="wrap">
+<div class="chips" id="chips" role="group" aria-label="強調する年代"></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="年代別インターネット利用率の推移（2015〜2025年）"></svg><div class="tip" id="tip"></div></div>
+<p class="cap">グラフをタップ（マウスでは重ねる）と、その年の全年代の数値が出ます。色の付いた線は60代・70代・80歳以上、薄い線はその他の年代、点線は全体。年代ボタンで任意の年代を強調できます。2019年は全年代で前後の年より高く、単年で突出しているため比較には注意が必要です。</p>
+</div>
+</section>
+
+<style>
+.trends{background:var(--bg2)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:20px}
+.t h3{font-size:18px;line-height:1.4;margin:0 0 8px}
+.t p{margin:0;color:#d9e5f1}
+.t .big{font:300 clamp(34px,4vw,46px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;display:block;margin-bottom:10px}
+.bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) max-content;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.bar .tr{position:relative;height:10px;background:rgba(255,255,255,.08);border-radius:5px}
+.bar .tr i{position:absolute;top:0;bottom:0;border-radius:5px}
+.bar .tr em{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--bg2)}
+.bar .v{text-align:right;white-space:nowrap}
+@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band trends">
+<div class="wrap">
+<h2>傾向は3つ</h2>
+<div class="tgrid">
+<article class="t">
+<span class="big num">9割超</span>
+<h3>1. 現役世代は飽和。全体もほぼ横ばい</h3>
+<p>13〜59歳の5つの年代は、2015年から2025年まで毎年9割を超えています（11年間の最低は2015年の50代で91.4%）。伸びる余地はほとんど残っておらず、全体の利用率も83.0%から85.7%へと、2019年を除けば8割台で推移しています。</p>
+</article>
+<article class="t">
+<span class="big num">+14.6〜+18.4<small style="font-size:.45em"> pt</small></span>
+<h3>2. 伸びをけん引したのは60代以上</h3>
+<p>2015年→2025年で、60代は76.6%→91.2%、70代は53.5%→71.9%、80歳以上は20.2%→37.1%に上がりました。60代は2023年以降9割台を保ち、2025年版の白書では「13〜69歳の各階層で9割超」と書かれる段階に入っています。</p>
+<div id="dumb"></div>
+</article>
+<article class="t">
+<span class="big num">78.8 → 61.5<small style="font-size:.45em"> pt</small></span>
+<h3>3. 年代差は縮んだが、まだ大きい</h3>
+<p>最も高い年代と80歳以上の差は、2015年の78.8ポイント（20代99.0%と20.2%）から2025年は61.5ポイント（30代98.6%と37.1%）へ縮小しました。それでも80歳以上の6割強、70代の3割近くは利用していません。なお6〜12歳は2023年の89.1%をピークに2025年は80.1%まで下がっています。</p>
+</article>
+</div>
+</div>
+</section>
+
+<style>
+.tbl{margin-top:16px;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}
+thead th{font-weight:500;color:var(--mute);font-size:13px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+tbody tr:last-child td{border-bottom:0}
+td.hl{font-weight:700}
+tr.odd td{color:var(--mute)}
+.notes{font-size:14px;color:var(--mute);margin:14px 0 0;padding-left:1.2em}
+.notes li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 7px}}
+</style>
+<section class="band">
+<div class="wrap">
+<h2>年代別の数値（%）</h2>
+<div class="tbl scroll" style="overflow-x:auto"><table id="tbl"></table></div>
+<ul class="notes">
+<li>利用率は、調査対象者のうち過去1年間にインターネットを利用した人の割合。2015年は「年末」時点の値（調査は2016年1〜2月）、2016年以降は各年の調査時点の値です。</li>
+<li>2016年・2017年の60代は、白書のCSVが60〜64歳と65〜69歳に分かれているため、同じ調査の公表資料に載る60〜69歳の値（2017年は訂正後の73.9%）を使っています。</li>
+<li>調査票や調査方法は年により見直されています。特に2019年は全年代で前後の年より高く、1年ごとの上下よりも10年の大きな流れで見るのが安全です。</li>
+</ul>
+</div>
+</section>
+
+<style>
+.src{background:var(--bg2)}
+.src ol{margin:14px 0 0;padding-left:1.4em;font-size:14px}
+.src li{margin:8px 0}
+.src a{overflow-wrap:anywhere}
+.src small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+</style>
+<section class="band src">
+<div class="wrap">
+<h2>使った資料</h2>
+<ol>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/statistics/statistics05.html">総務省「通信利用動向調査」（調査のトップページ）</a><small>https://www.soumu.go.jp/johotsusintokei/statistics/statistics05.html</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd21b120.html">令和8年版 情報通信白書「インターネット」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/csv/f00283.csv">CSV（2024・2025年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/csv/f00283.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/html/nd21b120.html">令和7年版 情報通信白書「インターネット」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/csv/f00295.csv">CSV（2023・2024年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r07/csv/f00295.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r06/html/nd21b120.html">令和6年版 情報通信白書「インターネット」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r06/csv/f00312.csv">CSV（2022・2023年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r06/csv/f00312.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r04/html/nd238120.html">令和4年版 情報通信白書「デジタル活用における課題」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r04/csv/n3801050.csv">CSV（2020・2021年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r04/csv/n3801050.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r02/html/nd252120.html">令和2年版 情報通信白書「インターネットの利用状況」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r02/csv/n5201051.csv">CSV（2018・2019年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r02/csv/n5201051.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h30/html/nd252120.html">平成30年版 情報通信白書「インターネットの利用状況」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h30/csv/n5201051.csv">CSV（2016・2017年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h30/csv/n5201051.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h28/html/nc252110.html">平成28年版 情報通信白書「インターネットの普及状況」</a> ／ <a href="https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h28/csv/n5201041.csv">CSV（2014・2015年）</a><small>https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h28/csv/n5201041.csv</small></li>
+<li><a href="https://www.soumu.go.jp/johotsusintokei/statistics/data/170608_1.pdf">平成28年通信利用動向調査の結果（2015・2016年の60〜69歳）</a><small>https://www.soumu.go.jp/johotsusintokei/statistics/data/170608_1.pdf</small></li>
+<li><a href="https://www.soumu.go.jp/main_content/000558951.pdf">平成29年通信利用動向調査の統計表の訂正について（2017年の年代別の訂正値）</a><small>https://www.soumu.go.jp/main_content/000558951.pdf</small></li>
+<li><a href="https://www.soumu.go.jp/main_content/001074767.pdf">令和7年通信利用動向調査 ポイント（2026年5月29日公表）</a><small>https://www.soumu.go.jp/main_content/001074767.pdf</small></li>
+</ol>
+</div>
+</section>
+
+<script>
+{
+const years=[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const groups=[
+ {k:'all',n:'全体',s:'全体',d:[83.0,83.5,80.9,79.8,89.8,83.4,82.9,84.9,86.2,85.6,85.7]},
+ {k:'6',n:'6〜12歳',s:'6〜12',d:[74.8,82.6,73.6,67.1,80.2,80.7,84.7,86.2,89.1,83.7,80.1]},
+ {k:'13',n:'13〜19歳',s:'13〜19',d:[98.2,98.4,96.9,96.6,98.4,96.6,98.7,98.1,98.7,96.9,96.8]},
+ {k:'20',n:'20代',s:'20代',d:[99.0,99.2,98.7,98.7,99.1,98.5,98.4,98.6,98.4,97.8,97.2]},
+ {k:'30',n:'30代',s:'30代',d:[97.8,97.5,97.8,97.9,99.0,98.2,97.9,97.9,98.9,98.8,98.6]},
+ {k:'40',n:'40代',s:'40代',d:[96.5,96.7,96.8,96.7,98.3,97.2,97.7,97.9,98.1,98.1,97.6]},
+ {k:'50',n:'50代',s:'50代',d:[91.4,93.0,92.4,93.0,97.7,94.7,95.2,95.4,97.2,96.9,96.4]},
+ {k:'60',n:'60代',s:'60代',d:[76.6,75.7,73.9,76.6,90.5,82.7,84.4,86.8,90.2,90.4,91.2],c:'var(--c60)'},
+ {k:'70',n:'70代',s:'70代',d:[53.5,53.6,46.7,51.0,74.2,59.6,59.4,65.5,67.0,69.8,71.9],c:'var(--c70)'},
+ {k:'80',n:'80歳以上',s:'80+',d:[20.2,23.4,20.1,21.5,57.5,25.6,27.6,33.2,36.4,33.1,37.1],c:'var(--c80)'}
+];
+const G=Object.fromEntries(groups.map(g=>[g.k,g]));
+const sel=new Set(['60','70','80']);
+const f1=v=>v.toFixed(1);
+const last=years.length-1;
+
+/* key figures */
+const kp=[['60','60代'],['70','70代'],['80','80歳以上']].map(([k,n])=>{const g=G[k];return `<div class="kpi"><b class="num">${f1(g.d[last])}%</b><span><span class="sw" style="background:${g.c}"></span>${n}　2015年比 <i class="num">+${f1(g.d[last]-g.d[0])}</i>pt</span></div>`});
+const mid=['13','20','30','40','50'].map(k=>G[k]);
+const lo=Math.min(...mid.flatMap(g=>g.d));
+kp.unshift(`<div class="kpi"><b class="num">${f1(Math.min(...mid.map(g=>g.d[last])))}–${f1(Math.max(...mid.map(g=>g.d[last])))}%</b><span>13〜59歳（2025年）　11年間の最低も <i class="num">${f1(lo)}</i>%</span></div>`);
+document.getElementById('kpis').innerHTML=kp.join('');
+
+/* table */
+const cols=groups;
+document.getElementById('tbl').innerHTML=`<thead><tr><th>年</th>${cols.map(g=>`<th>${g.s}</th>`).join('')}</tr></thead><tbody>${years.map((y,i)=>`<tr class="${y===2019?'odd':''}"><td class="num">${y}${y===2019?'※':''}</td>${cols.map(g=>`<td class="num${g.c?' hl':''}">${f1(g.d[i])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* 2015 vs 2025 rows */
+document.getElementById('dumb').innerHTML='<div style="margin-top:14px"></div>'+['60','70','80'].map(k=>{const g=G[k],a=g.d[0],b=g.d[last];return `<div class="bar"><span>${g.n}</span><span class="tr"><i style="left:${a}%;width:${b-a}%;background:${g.c};opacity:.45"></i><em style="left:${a}%;background:#6f88a3"></em><em style="left:${b}%;background:${g.c}"></em></span><span class="v num">${f1(a)}→${f1(b)}</span></div>`}).join('')+'<p class="cap" style="margin-top:8px">灰色の点が2015年、色の点が2025年。</p>';
+
+/* chips */
+const chips=document.getElementById('chips');
+const drawChips=()=>{chips.innerHTML=groups.map(g=>`<button type="button" class="chip" id="chip-${g.k}" data-k="${g.k}" aria-pressed="${sel.has(g.k)}"><span class="sw" style="background:${g.c||(g.k==='all'?'#fff':'var(--quiet)')}"></span>${g.n}</button>`).join('')};
+drawChips();
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);drawChips();draw();});
+
+/* chart */
+const s=document.getElementById('svg'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
+let geo=null,hover=-1;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520;
+ const m={l:narrow?34:44,r:narrow?64:112,t:18,b:34};
+ const pw=W-m.l-m.r,ph=H-m.t-m.b;
+ const x=i=>m.l+pw*i/last,y=v=>m.t+ph*(1-v/100);
+ geo={x,y,m,pw,ph,W,H};
+ let o='';
+ for(let v=0;v<=100;v+=20){o+=`<line x1="${m.l}" x2="${m.l+pw}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'rgba(255,255,255,.08)':'rgba(255,255,255,.3)'}"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}${v===100&&!narrow?'%':''}</text>`;}
+ o+=`<rect x="${m.l}" y="${y(100)}" width="${pw}" height="${y(90)-y(100)}" fill="rgba(255,255,255,.05)"/>`;if(!narrow)o+=`<text x="${m.l+6}" y="${y(90)+15}" style="font-size:12px">9割ライン</text>`;
+ o+=`<line x1="${x(4)}" x2="${x(4)}" y1="${m.t}" y2="${m.t+ph}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"/>`;
+ years.forEach((yr,i)=>{if(narrow&&i%2&&i!==last)return;o+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle">${narrow?"'"+String(yr).slice(2):yr}</text>`;});
+ const path=g=>g.d.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+ const quiet=groups.filter(g=>!sel.has(g.k)),hot=groups.filter(g=>sel.has(g.k));
+ quiet.forEach(g=>{o+=`<path d="${path(g)}" fill="none" stroke="${g.k==='all'?'rgba(255,255,255,.55)':'var(--quiet)'}" stroke-width="${g.k==='all'?1.5:1.25}" ${g.k==='all'?'stroke-dasharray="5 4"':''}/>`;});
+ const col=g=>g.c||'#ffffff';
+ hot.forEach(g=>{o+=`<path d="${path(g)}" fill="none" stroke="${col(g)}" stroke-width="2.5" stroke-linejoin="round" ${g.k==='all'?'stroke-dasharray="6 4"':''}/>`;g.d.forEach((v,i)=>{if(i===0||i===last)o+=`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${col(g)}" stroke="var(--bg2)" stroke-width="2"/>`;});});
+ /* end labels with simple de-overlap */
+ const labs=hot.map(g=>({t:`${narrow?g.s:g.n} ${f1(g.d[last])}`,y:y(g.d[last]),c:col(g)}));
+ const qmid=['13','20','30','40','50'].filter(k=>!sel.has(k));
+ if(qmid.length===5)labs.push({t:narrow?'13〜59':'13〜59歳',y:y(97.4),c:'var(--mute)'});
+ labs.sort((a,b)=>a.y-b.y);
+ for(let i=1;i<labs.length;i++){if(labs[i].y-labs[i-1].y<16)labs[i].y=labs[i-1].y+16;}
+ const over=labs.length?labs[labs.length-1].y-(m.t+ph):0;if(over>0)labs.forEach(l=>l.y-=over);
+ labs.forEach(l=>{o+=`<text class="lab" x="${m.l+pw+8}" y="${l.y+5}" style="fill:${l.c};font-size:${narrow?12:14}px">${l.t}</text>`;});
+ if(hover>=0){o+=`<line x1="${x(hover)}" x2="${x(hover)}" y1="${m.t}" y2="${m.t+ph}" stroke="rgba(255,255,255,.5)"/>`;hot.forEach(g=>{o+=`<circle cx="${x(hover)}" cy="${y(g.d[hover])}" r="5" fill="${col(g)}" stroke="var(--bg2)" stroke-width="2"/>`;});}
+ s.innerHTML=o;
+};
+const showTip=i=>{
+ if(i<0||!geo){tip.style.display='none';return;}
+ const rows=[...groups].sort((a,b)=>b.d[i]-a.d[i]).map(g=>`<div><span>${g.c?`<span class="sw" style="background:${g.c}"></span>`:''}${g.n}</span><span class="num">${f1(g.d[i])}%</span></div>`).join('');
+ tip.innerHTML=`<b class="num">${years[i]}年${years[i]===2019?'（突出年）':''}</b>${rows}`;
+ tip.style.display='block';
+ const tw=tip.offsetWidth,px=geo.x(i);
+ let left=px+12;if(left+tw>geo.W-4)left=px-tw-12;if(left<4)left=4;
+ tip.style.left=left+'px';tip.style.top=Math.max(4,geo.m.t)+'px';
+};
+const pick=e=>{if(!geo)return;const r=s.getBoundingClientRect();const px=e.clientX-r.left;let i=Math.round((px-geo.m.l)/geo.pw*last);i=Math.max(0,Math.min(last,i));if(i!==hover){hover=i;draw();}showTip(i);};
+s.addEventListener('pointermove',pick);
+s.addEventListener('pointerdown',pick);
+s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=-1;draw();showTip(-1);}});
+document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target)&&hover>=0){hover=-1;draw();showTip(-1);}});
+const ro=new ResizeObserver(()=>{draw();if(hover>=0)showTip(hover);});
+ro.observe(s);
+}
+</script>
+</body>
+</html>
