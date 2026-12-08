@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIの無料版と有料版、同じ指示でどれだけ違う？</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#fff; --ink:#1f2328; --sub:#5b6168; --line:#e3e1da;
+    --free:#3d7a5a; --free-bg:#eef6f1; --paid:#8a5a1f; --paid-bg:#fbf3e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 20px 80px}
+  header h1{font-size:clamp(1.5rem,3.5vw,2.2rem);margin:0 0 .4em;line-height:1.35}
+  header p{color:var(--sub);margin:0}
+  h2{font-size:1.35rem;margin:56px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h3{margin:0 0 8px;font-size:1.05rem}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  .col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+  .col.free{border-top:5px solid var(--free)}
+  .col.paid{border-top:5px solid var(--paid)}
+  .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+  .free .tag{background:var(--free-bg);color:var(--free)}
+  .paid .tag{background:var(--paid-bg);color:var(--paid)}
+  ul{margin:0;padding-left:1.2em}
+  li{margin:.25em 0}
+  .case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}
+  .case-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .num{font-weight:800;color:var(--sub)}
+  .lead{color:var(--sub);margin:4px 0 16px}
+  .prompt{background:#f2f1ec;border-left:4px solid #9aa0a6;border-radius:6px;padding:14px 16px;
+    white-space:pre-wrap;font-size:.95rem;margin:0 0 20px}
+  .label{font-size:.8rem;font-weight:700;color:var(--sub);letter-spacing:.05em;margin:0 0 6px}
+  .frame{width:100%;height:460px;border:1px solid var(--line);border-radius:8px;background:#fafafa}
+  .open{display:inline-block;margin-top:6px;font-size:.85rem}
+  dl.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;font-size:.9rem}
+  dl.meta dt{color:var(--sub)}
+  dl.meta dd{margin:0}
+  .todo{color:#b0b4b9}
+  .verdict{margin-top:20px;padding:14px 16px;border-radius:8px;background:#f4f4f1}
+  .placeholder{border:2px dashed var(--line);border-radius:14px;padding:28px;margin-top:20px;color:var(--sub);text-align:center}
+  footer{margin-top:64px;color:var(--sub);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AIの無料版と有料版、<br>同じ指示でどれだけ違う？</h1>
+  <p>同じ指示文を無料プランと有料プランでそれぞれ1回だけ実行し、出力をそのまま並べています。良い結果だけを選ぶことはしていません。</p>
+</header>
+
+<h2>無料版と有料版でできること</h2>
+<div class="cols">
+  <div class="col free">
+    <span class="tag">無料版</span>
+    <ul>
+      <li>使える回数に上限があり、すぐに達することがある</li>
+      <li>使えるモデルが限られる</li>
+      <li>一度に読み込める資料の量が少なめ</li>
+      <li>ちょっとした質問・調べもの・文章の手直しなら十分なことが多い</li>
+    </ul>
+  </div>
+  <div class="col paid">
+    <span class="tag">有料版</span>
+    <ul>
+      <li>使える回数が大幅に増える</li>
+      <li>性能の高いモデルを選べる</li>
+      <li>長い資料や大量のデータを扱いやすい</li>
+      <li>詳しいリサーチ、ファイル作成、外部アプリ連携などの機能が使える</li>
+    </ul>
+  </div>
+</div>
+
+<h2>実際に試してみた</h2>
+
+<!-- 例1 -->
+<section class="case" id="case1">
+  <div class="case-head"><span class="num">例1</span><h3>動くWebツールを作らせる</h3></div>
+  <p class="lead">見た目の差と、ちゃんと動くかどうかを比べます。触ってみれば誰でも判断できます。</p>
+
+  <p class="label">指示文（両方に同じものを入力）</p>
+  <p class="prompt">経済学の授業で使う、需要と供給のグラフを1枚のHTMLページで作ってください。
+・需要曲線と供給曲線をスライダーで左右に動かせる
+・2本の線の交点（均衡価格と均衡数量）を自動で計算して表示する
+・大学1年生にも分かるように、画面に短い説明をつける
+・スマホでも見やすくする</p>
+
+  <div class="cols">
+    <div class="col free">
+      <span class="tag">無料版</span>
+      <p class="label">出力</p>
+      <iframe class="frame" src="outputs/case1-free.html" title="例1 無料版の出力"></iframe>
+      <a class="open" href="outputs/case1-free.html" target="_blank">別のタブで開く</a>
+      <dl class="meta">
+        <dt>モデル</dt><dd class="todo">（記入）</dd>
+        <dt>実行日</dt><dd class="todo">（記入）</dd>
+        <dt>かかった時間</dt><dd class="todo">（記入）</dd>
+        <dt>上限</dt><dd class="todo">（達した／達しなかった）</dd>
+        <dt>動作</dt><dd class="todo">（記入）</dd>
+      </dl>
+    </div>
+    <div class="col paid">
+      <span class="tag">有料版</span>
+      <p class="label">出力</p>
+      <iframe class="frame" src="outputs/case1-paid.html" title="例1 有料版の出力"></iframe>
+      <a class="open" href="outputs/case1-paid.html" target="_blank">別のタブで開く</a>
+      <dl class="meta">
+        <dt>モデル</dt><dd class="todo">（記入）</dd>
+        <dt>実行日</dt><dd class="todo">（記入）</dd>
+        <dt>かかった時間</dt><dd class="todo">（記入）</dd>
+        <dt>上限</dt><dd class="todo">（達した／達しなかった）</dd>
+        <dt>動作</dt><dd class="todo">（記入）</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="verdict"><strong>比べてみて：</strong><span class="todo">（あとで記入）</span></div>
+</section>
+
+<!-- 例2 -->
+<section class="placeholder" id="case2">
+  <h3>例2（準備中）</h3>
+  <p>内容はこれから決めます。</p>
+</section>
+
+<!-- 例3 -->
+<section class="placeholder" id="case3">
+  <h3>例3（準備中）</h3>
+  <p>内容はこれから決めます。</p>
+</section>
+
+<footer>
+  料金や上限回数はサービスごとに違い、よく変わります。最新の情報は各サービスの公式ページで確認してください。
+</footer>
+
+</div>
+</body>
+</html>
